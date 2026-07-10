@@ -1,0 +1,183 @@
+
+/* ─── Design tokens ─────────────────────────────────────────── */
+
+:root {
+  --hero-start: #0b3a66;
+  --hero-end:   #072b4a;
+  --accent:     #2a9df4;
+  --font-body:  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+ body {
+  font-family:'Inter',sans-serif;
+  /* var(--font-body); */
+  color: #111827;
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+a:hover {
+  color: var(--accent);
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 30;
+}
+
+/* ─── Hero (Home) ────────────────────────────────────────────── */
+.hero {
+  min-height: 60vh;
+  background: url('/src/assets/header.png') center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
+  color: #fff;
+}
+
+/* ─── Sub-hero (inner pages) ─────────────────────────────────── */
+.sub-hero {
+  min-height: 24vh;
+  background: linear-gradient(180deg, rgba(11,58,102,.95), rgba(7,43,74,.95));
+  padding: 2.5rem 0;
+}
+
+/* ─── Post hero ──────────────────────────────────────────────── */
+.post-hero {
+  min-height: 39.5vh;
+  background: linear-gradient(180deg, rgba(11,58,102,.95), rgba(7,43,74,.95));
+  padding: 3rem 0 2.5rem;
+}
+
+/* ─── CTA button ─────────────────────────────────────────────── */
+.btn-cta {
+  color: var(--hero-end);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: .7rem 1.25rem;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .12s ease;
+  box-shadow: 0 6px 14px rgba(2,6,23,.12);
+}
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(2,6,23,.16);
+  opacity: .98;
+}
+.mobile-menu-btn{
+  background:none;
+  border:none;
+  font-size:2rem;
+}
+
+.mobile-menu-btn.light{
+  color:white;
+}
+
+.mobile-menu-btn.dark{
+  color:#111827;
+}
+
+.mobile-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+
+  width:280px;
+  height:100vh;
+
+  background:#0b1020;
+
+  z-index:9999;
+
+  display:flex;
+  flex-direction:column;
+
+  padding:2rem;
+  gap:1rem;
+
+  box-shadow:-10px 0 30px rgba(0,0,0,.3);
+}
+
+.mobile-drawer a{
+  color:white;
+  text-decoration:none;
+  font-size:1.1rem;
+}
+
+.close-btn{
+  align-self:flex-end;
+
+  background:none;
+  border:none;
+
+  color:white;
+  font-size:2rem;
+}
+
+/* ─── Cards ──────────────────────────────────────────────────── */
+.card { border-radius: .75rem; }
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: .5rem;
+  border-top-right-radius: .5rem;
+}
+
+.card .card-body .card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card-text { font-size: .95rem; }
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.btn-outline-primary:hover {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(42,157,244,.18);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+footer { border-top: 1px solid rgba(15,23,42,.04); }
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+.object-fit-cover { object-fit: cover; }
+
+@media (max-width: 767.98px) {
+
+  .sub-hero{
+    min-height:30vh;
+    padding-top:6rem;
+    padding-bottom:2rem;
+  }
+
+.post-hero-title {
+  font-size: 1.0rem !important;
+}
+}
+@media (min-width:992px){
+
+  .mobile-menu-btn{
+    display:none;
+  }
+
+  .mobile-drawer{
+    display:none;
+  }
+  .sub-hero{
+  min-height: 32vh;
+  padding-top: 6rem;
+}   
+
+}
+
